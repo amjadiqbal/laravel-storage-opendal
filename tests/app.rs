@@ -1,4 +1,5 @@
 //! The provider, `disk()`, `fake()` and the bridges, in a real Laravel Rust test app.
+#![cfg(feature = "services-memory")]
 
 use laravel::foundation::ApplicationBuilder;
 use laravel::testing::prelude::*;

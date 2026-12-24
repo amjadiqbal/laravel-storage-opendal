@@ -1,4 +1,4 @@
-// Run inside a fresh laravel/rust skeleton app with the packaged crate installed and MinIO up.
+// Run inside a fresh laravel/rust skeleton app with the packaged crate installed and an S3 server (RustFS) up.
 use laravel::testing::prelude::*;
 
 fn create() -> Application {
@@ -7,7 +7,7 @@ fn create() -> Application {
             ("OPENDAL_DISKS", "media"),
             (
                 "OPENDAL_MEDIA_URI",
-                "s3://laravel/consumer-app?endpoint=http%3A%2F%2F127.0.0.1%3A9000&region=us-east-1&access_key_id=minioadmin&secret_access_key=minioadmin",
+                "s3://laravel/consumer-app?endpoint=http%3A%2F%2F127.0.0.1%3A9000&region=us-east-1&access_key_id=s3admin&secret_access_key=s3secret-key",
             ),
             ("OPENDAL_MEDIA_PUBLIC_URL", "https://media.example.com"),
         ])

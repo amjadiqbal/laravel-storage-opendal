@@ -48,25 +48,25 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - run: cargo clippy --all-targets ${{ matrix.features }} -- -D warnings
 
-  minio:
-    name: test (Linux, MinIO S3 + memory + fs)
+  s3:
+    name: test (Linux, S3 + memory + fs)
     runs-on: ubuntu-latest
     env:
-      MINIO_ENDPOINT: http://127.0.0.1:9000
-      MINIO_REQUIRED: "1"
+      S3_ENDPOINT: http://127.0.0.1:9000
+      S3_REQUIRED: "1"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Start MinIO
-        run: ci/minio.sh
+      - name: Start an S3 server (RustFS)
+        run: ci/s3.sh
       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
           toolchain: stable
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - run: cargo test --features services-all
       - if: failure()
-        run: docker logs minio | tail -100
+        run: docker logs s3 | tail -100
 
   os:
     name: test (${{ matrix.os }}, memory + fs)
@@ -138,7 +138,7 @@ jobs:
       - run: cargo package
 
   consumer:
-    name: fresh Laravel Rust app (packaged crate, MinIO)
+    name: fresh Laravel Rust app (packaged crate, S3)
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -160,8 +160,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Start MinIO
-        run: ci/minio.sh
+      - name: Start an S3 server (RustFS)
+        run: ci/s3.sh
       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
           toolchain: stable

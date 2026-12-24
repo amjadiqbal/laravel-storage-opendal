@@ -1,5 +1,5 @@
 // Routes added to a fresh laravel/rust app by ci/consumer/setup.sh: write, read, list and sign on
-// the `media` disk (MinIO through OpenDAL's S3 service in CI), and copy into the built-in local disk.
+// the `media` disk (RustFS through OpenDAL's S3 service in CI), and copy into the built-in local disk.
 use futures_util::TryStreamExt;
 use laravel::prelude::*;
 use serde_json::json;

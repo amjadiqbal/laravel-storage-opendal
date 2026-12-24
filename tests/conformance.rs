@@ -1,4 +1,5 @@
-//! The same behaviour checks against the memory and local-filesystem drivers.
+//! The same behaviour checks against the memory, local-filesystem and S3 drivers.
+#![cfg(all(feature = "services-memory", feature = "services-fs"))]
 
 use std::time::Duration;
 
@@ -197,10 +198,16 @@ async fn fs_driver() {
     )
     .unwrap();
     conformance(Disk::new("local", driver), false).await;
-    // the URI form builds too
+    // the URI form builds too (a Windows drive path isn't a URI host; use `via` there)
+    #[cfg(unix)]
     let disk = Disk::new("uri", OpendalDriver::from_uri(&uri).unwrap());
-    disk.put("x.txt", "1").await.unwrap();
-    assert!(dir.path().join("x.txt").exists());
+    #[cfg(unix)]
+    {
+        disk.put("x.txt", "1").await.unwrap();
+        assert!(dir.path().join("x.txt").exists());
+    }
+    #[cfg(not(unix))]
+    let _ = uri;
 }
 
 #[tokio::test]
@@ -256,15 +263,15 @@ async fn put_file_streams_a_local_file() {
     assert_eq!(disk.get("in.txt").await.unwrap(), "from disk");
 }
 
-/// Runs against MinIO when `MINIO_ENDPOINT` is set (CI starts one; `MINIO_REQUIRED=1` makes a
+/// Runs against an S3 server (RustFS in CI) when `S3_ENDPOINT` is set (CI starts one; `S3_REQUIRED=1` makes a
 /// missing server a failure).
 #[cfg(feature = "services-s3")]
 #[tokio::test]
-async fn s3_driver_on_minio() {
-    let Ok(endpoint) = std::env::var("MINIO_ENDPOINT") else {
+async fn s3_driver() {
+    let Ok(endpoint) = std::env::var("S3_ENDPOINT") else {
         assert!(
-            std::env::var("MINIO_REQUIRED").is_err(),
-            "MINIO_ENDPOINT is required"
+            std::env::var("S3_REQUIRED").is_err(),
+            "S3_ENDPOINT is required"
         );
         return;
     };
@@ -275,8 +282,8 @@ async fn s3_driver_on_minio() {
             ("root", "conformance"),
             ("endpoint", endpoint.as_str()),
             ("region", "us-east-1"),
-            ("access_key_id", "minioadmin"),
-            ("secret_access_key", "minioadmin"),
+            ("access_key_id", "s3admin"),
+            ("secret_access_key", "s3secret-key"),
         ],
     )
     .unwrap();

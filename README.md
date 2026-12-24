@@ -153,7 +153,7 @@ while keeping its Azure-only extras (tiers, tags, user-delegation SAS).
 
 This is 0.1, and it is tested in CI:
 
-- the same conformance suite on memory, local fs and S3 (MinIO, with presigned download and
+- the same conformance suite on memory, local fs and S3 (a RustFS server, with presigned download and
   upload);
 - Linux, macOS and Windows;
 - MSRV 1.99;
