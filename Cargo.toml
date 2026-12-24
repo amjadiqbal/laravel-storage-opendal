@@ -1,0 +1,77 @@
+[package]
+name = "laravel-storage-opendal"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+description = "Custom storage disks for Laravel Rust: a filesystem driver trait and an Apache OpenDAL adapter that exposes Azure Blob, GCS, R2, B2, SFTP, FTP, WebDAV, Dropbox, Google Drive and 40+ more services as Laravel-style disks."
+license = "MIT"
+repository = "https://github.com/amjadiqbal/laravel-storage-opendal"
+documentation = "https://docs.rs/laravel-storage-opendal"
+readme = "README.md"
+keywords = ["laravel", "storage", "opendal", "filesystem", "disk"]
+categories = ["filesystem", "web-programming"]
+authors = ["Amjad Iqbal"]
+include = ["src/**/*", "tests/**/*", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[features]
+default = ["services-memory", "services-fs"]
+services-memory = ["opendal/services-memory"]
+services-fs = ["opendal/services-fs"]
+services-s3 = ["opendal/services-s3"]
+services-r2 = ["opendal/services-r2"]
+services-b2 = ["opendal/services-b2"]
+services-gcs = ["opendal/services-gcs"]
+services-azblob = ["opendal/services-azblob"]
+services-azdls = ["opendal/services-azdls"]
+services-azfile = ["opendal/services-azfile"]
+services-oss = ["opendal/services-oss"]
+services-cos = ["opendal/services-cos"]
+services-obs = ["opendal/services-obs"]
+services-swift = ["opendal/services-swift"]
+services-webdav = ["opendal/services-webdav"]
+services-http = ["opendal/services-http"]
+services-ftp = ["opendal/services-ftp"]
+services-sftp = ["opendal/services-sftp"]
+services-dropbox = ["opendal/services-dropbox"]
+services-gdrive = ["opendal/services-gdrive"]
+services-onedrive = ["opendal/services-onedrive"]
+## Every portable service above (not sftp, which needs a Unix OpenSSH client).
+services-all = [
+    "services-memory", "services-fs", "services-s3", "services-r2", "services-b2", "services-gcs",
+    "services-azblob", "services-azdls", "services-azfile", "services-oss", "services-cos",
+    "services-obs", "services-swift", "services-webdav", "services-http", "services-ftp",
+    "services-dropbox", "services-gdrive", "services-onedrive",
+]
+
+[dependencies]
+laravel = { package = "laravel-rust", version = "0.5", default-features = false }
+opendal = { version = "0.60", default-features = false, features = [
+    "auto-register-services",
+    "auto-simulate",
+    "executors-tokio",
+    "http-transport-reqwest-rustls-no-provider",
+] }
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "std"] }
+bytes = "1"
+futures-util = "0.3"
+http = "1"
+mime_guess = "2"
+percent-encoding = "2"
+serde = "1"
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1.38", features = ["fs"] }
+tokio-util = { version = "0.7", features = ["io"] }
+
+[dev-dependencies]
+tokio = { version = "1.38", features = ["macros", "rt-multi-thread"] }
+tempfile = "3"
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider"] }
+
+[package.metadata.docs.rs]
+features = ["services-all"]
+rustdoc-args = ["--cfg", "docsrs"]
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
