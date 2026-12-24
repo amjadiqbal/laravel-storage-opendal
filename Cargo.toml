@@ -50,6 +50,7 @@ opendal = { version = "0.60", default-features = false, features = [
     "auto-simulate",
     "executors-tokio",
     "http-transport-reqwest-rustls-no-provider",
+    "reqsign-rustcrypto",
 ] }
 rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "std"] }
 bytes = "1"

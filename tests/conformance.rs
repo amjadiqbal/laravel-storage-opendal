@@ -289,3 +289,35 @@ async fn s3_driver() {
     .unwrap();
     conformance(Disk::new("s3", driver), true).await;
 }
+
+/// Signing needs a crypto provider; this presigns offline, so it runs everywhere.
+#[cfg(feature = "services-s3")]
+#[tokio::test]
+async fn s3_presigns_without_a_server() {
+    let driver = OpendalDriver::via(
+        "s3",
+        [
+            ("bucket", "laravel"),
+            ("endpoint", "http://127.0.0.1:1"),
+            ("region", "us-east-1"),
+            ("access_key_id", "test-key"),
+            ("secret_access_key", "test-secret"),
+        ],
+    )
+    .unwrap();
+    let disk = Disk::new("s3", driver);
+    let url = disk
+        .temporary_url_with("a b.pdf", Duration::from_secs(60), None, Some("attachment"))
+        .await
+        .unwrap();
+    assert!(
+        url.starts_with("http://127.0.0.1:1/laravel/a%20b.pdf?"),
+        "{url}"
+    );
+    assert!(url.contains("X-Amz-Signature="), "{url}");
+    let upload = disk
+        .temporary_upload_url("up.txt", Duration::from_secs(60), Some("text/plain"))
+        .await
+        .unwrap();
+    assert_eq!(upload.method, http::Method::PUT);
+}

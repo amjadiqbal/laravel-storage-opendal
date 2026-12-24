@@ -2902,6 +2902,7 @@ dependencies = [
  "quick-xml",
  "reqsign",
  "reqsign-core",
+ "reqsign-crypto-rustcrypto",
  "serde",
  "serde_json",
  "tokio",
@@ -3826,8 +3827,11 @@ version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "df76c72cddf65ed5f5f329a14f045c4a034efaee35618dc609a90aa518b3c196"
 dependencies = [
+ "aes-gcm",
+ "getrandom 0.4.4",
  "hmac",
  "md-5",
+ "p256",
  "reqsign-core",
  "rsa",
  "sha1",
