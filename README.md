@@ -1,5 +1,10 @@
 # laravel-storage-opendal
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/amjadiqbal/laravel-storage-opendal/main/art/banner-dark.png">
+  <img alt="A switchboard of OpenDAL backends (s3, azblob, sftp, webdav...) with one cord patched from gcs into disk(&quot;media&quot;)" src="https://raw.githubusercontent.com/amjadiqbal/laravel-storage-opendal/main/art/banner-light.png">
+</picture>
+
 [![crates.io](https://img.shields.io/crates/v/laravel-storage-opendal.svg)](https://crates.io/crates/laravel-storage-opendal)
 [![docs.rs](https://img.shields.io/docsrs/laravel-storage-opendal)](https://docs.rs/laravel-storage-opendal)
 [![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
